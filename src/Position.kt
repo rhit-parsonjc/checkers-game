@@ -14,4 +14,8 @@ class Position {
         this.row = row
         this.column = column
     }
+
+    fun clone(): Position {
+        return Position(row, column)
+    }
 }

@@ -10,11 +10,15 @@ class Board {
     This allows each piece type to be iterated over without searching through the entire grid.
     It also allows a question about what piece is at a spot on the grid to be quickly resolved.
     */
-    val grid: MutableList<MutableList<Square>> = mutableListOf<MutableList<Square>>()
-    val darkPieces: MutableSet<Piece> = mutableSetOf<Piece>()
-    val lightPieces: MutableSet<Piece> = mutableSetOf<Piece>()
+    val grid: MutableList<MutableList<Square>>
+    val darkPieces: MutableSet<Piece>
+    val lightPieces: MutableSet<Piece>
 
     constructor() {
+        grid = mutableListOf<MutableList<Square>>()
+        darkPieces = mutableSetOf<Piece>()
+        lightPieces = mutableSetOf<Piece>()
+
         // Initialize an 8-by-8 grid
         for (r in 0..7) {
             val gridRow = mutableListOf<Square>()
@@ -32,6 +36,12 @@ class Board {
                     addPiece(r, c, true, false)
             }
         }
+    }
+
+    constructor(grid: MutableList<MutableList<Square>>, darkPieces: MutableSet<Piece>, lightPieces: MutableSet<Piece>) {
+        this.grid = grid
+        this.darkPieces = darkPieces
+        this.lightPieces = lightPieces
     }
 
     private fun addPiece(row: Int, column: Int, darkPiece: Boolean, kingPiece: Boolean) {
@@ -101,5 +111,21 @@ class Board {
         }
 
         movePiece(piece, Position(pieceRow, pieceColumn))
+    }
+
+    fun clone(): Board {
+        val newGrid: MutableList<MutableList<Square>> = mutableListOf<MutableList<Square>>()
+        grid.forEach { row ->
+            val newGridRow: MutableList<Square> = mutableListOf<Square>()
+            row.forEach { element ->
+                newGridRow.add(element)
+            }
+            newGrid.add(newGridRow)
+        }
+        val newDarkPieces: MutableSet<Piece> = mutableSetOf<Piece>()
+        darkPieces.forEach { darkPiece -> newDarkPieces.add(darkPiece.clone()) }
+        val newLightPieces: MutableSet<Piece> = mutableSetOf<Piece>()
+        lightPieces.forEach { lightPiece -> newLightPieces.add(lightPiece.clone()) }
+        return Board(newGrid, newDarkPieces, newLightPieces)
     }
 }

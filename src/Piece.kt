@@ -9,4 +9,8 @@ data class Piece(var position: Position, val darkPiece: Boolean, var kingPiece: 
             if (kingPiece) Square.LIGHT_KING else Square.LIGHT_MAN
         }
     }
+
+    fun clone(): Piece {
+        return Piece(position.clone(), darkPiece, kingPiece)
+    }
 }
