@@ -1,0 +1,1 @@
+data class BoardPiece(val board: Board, val piece: Piece)

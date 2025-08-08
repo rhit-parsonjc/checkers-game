@@ -1,6 +1,5 @@
 /*
 This represents a move containing one or more jumps.
-Make sure that the move is valid before constructing an object.
+Make sure that the jumps are valid before constructing an object.
 */
-class PieceJump(val piece: Piece, val jumpedPieces: List<Piece>) {
-}
+data class PieceJump(val piece: Piece, val jumpDirections: List<Direction>)

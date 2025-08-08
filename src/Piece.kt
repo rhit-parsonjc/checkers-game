@@ -1,16 +1,17 @@
 /*
 A piece has a position, can be either dark or light (does not change) and can be a king or a man.
 */
-data class Piece(var position: Position, val darkPiece: Boolean, var kingPiece: Boolean) {
-    fun getPieceType(): Square {
+data class Piece(var row: Int, var column: Int, val darkPiece: Boolean, var kingPiece: Boolean) {
+    override fun toString(): String {
         return if (darkPiece) {
-            if (kingPiece) Square.DARK_KING else Square.DARK_MAN
+            if (kingPiece) "D" else "d"
         } else {
-            if (kingPiece) Square.LIGHT_KING else Square.LIGHT_MAN
+            if (kingPiece) "L" else "l"
         }
     }
 
+    // Create another Piece with the same properties as this object.
     fun clone(): Piece {
-        return Piece(position.clone(), darkPiece, kingPiece)
+        return Piece(row, column, darkPiece, kingPiece)
     }
 }

@@ -10,43 +10,53 @@ class Board {
     This allows each piece type to be iterated over without searching through the entire grid.
     It also allows a question about what piece is at a spot on the grid to be quickly resolved.
     */
-    val grid: MutableList<MutableList<Square>>
+    private val grid: MutableList<MutableList<Piece?>>
     val darkPieces: MutableSet<Piece>
     val lightPieces: MutableSet<Piece>
+    private val gridSize: Int = 8
+    private val checkerRows: Int = 3
 
     constructor() {
-        grid = mutableListOf<MutableList<Square>>()
+        grid = mutableListOf<MutableList<Piece?>>()
         darkPieces = mutableSetOf<Piece>()
         lightPieces = mutableSetOf<Piece>()
 
         // Initialize an 8-by-8 grid
-        for (r in 0..7) {
-            val gridRow = mutableListOf<Square>()
-            for (c in 0..7)
-                gridRow.add(Square.EMPTY)
+        for (r in 1..gridSize) {
+            val gridRow = mutableListOf<Piece?>()
+            for (c in 1..gridSize)
+                gridRow.add(null)
             grid.add(gridRow)
         }
 
         // Add the checkers
-        for (r in 0..2) {
-            for (c in 0..7) {
+        for (r in 1..checkerRows) {
+            for (c in 1..gridSize) {
                 if ((r + c) % 2 == 0)
-                    addPiece(7 - r, c, false, false)
+                    addPiece(gridSize + 1 - r, c, false, false)
                 else
                     addPiece(r, c, true, false)
             }
         }
     }
 
-    constructor(grid: MutableList<MutableList<Square>>, darkPieces: MutableSet<Piece>, lightPieces: MutableSet<Piece>) {
+    constructor(grid: MutableList<MutableList<Piece?>>, darkPieces: MutableSet<Piece>, lightPieces: MutableSet<Piece>) {
         this.grid = grid
         this.darkPieces = darkPieces
         this.lightPieces = lightPieces
     }
 
+    fun getGridPiece(row: Int, column: Int): Piece? {
+        return grid[row - 1][column - 1]
+    }
+
+    private fun setGridPiece(row: Int, column: Int, piece: Piece?) {
+        grid[row - 1][column - 1] = piece
+    }
+
     private fun addPiece(row: Int, column: Int, darkPiece: Boolean, kingPiece: Boolean) {
-        val piece: Piece = Piece(Position(row, column), darkPiece, kingPiece)
-        grid[row][column] = piece.getPieceType()
+        val piece: Piece = Piece(row, column,darkPiece, kingPiece)
+        grid[row - 1][column - 1] = piece
         if (darkPiece)
             darkPieces.add(piece)
         else
@@ -54,78 +64,116 @@ class Board {
     }
 
     private fun removePiece(piece: Piece) {
-        val position: Position = piece.position
         if (piece.darkPiece)
             darkPieces.remove(piece)
         else
             lightPieces.remove(piece)
-        grid[position.row][position.column] = Square.EMPTY
-    }
-
-    private fun squareToChar(square: Square): Char {
-        return when (square) {
-            Square.LIGHT_MAN -> 'l'
-            Square.LIGHT_KING -> 'L'
-            Square.DARK_MAN -> 'd'
-            Square.DARK_KING -> 'D'
-            Square.EMPTY -> '-'
-        }
+        grid[piece.row - 1][piece.column - 1] = null
     }
 
     fun display() {
-        for (r in 0..7) {
-            for (c in 0..7)
-                print(squareToChar(grid[r][c]))
+        for (r in 1..gridSize) {
+            for (c in 1..gridSize) {
+                print(getGridPiece(r, c) ?: "-")
+            }
             println()
         }
     }
 
-    private fun crownManIfApplicable(piece: Piece, newPosition: Position) {
-        if (!piece.kingPiece && ((piece.darkPiece && newPosition.row == 7))
-            || (!piece.darkPiece && newPosition.row == 0))
+    fun withinBounds(row: Int, column: Int): Result {
+        if (row <= 0)
+            return Result(false, "Row must be positive")
+        if (row > gridSize)
+            return Result(false, "Row cannot be greater than ${gridSize}")
+        if (column <= 0)
+            return Result(false, "Column must be positive")
+        if (column > gridSize)
+            return Result(false, "Column cannot be greater than ${gridSize}")
+        return Result(true, "")
+    }
+
+    private fun crownManIfApplicable(piece: Piece, newRow: Int) {
+        if (!piece.kingPiece && ((piece.darkPiece && newRow == 7))
+            || (!piece.darkPiece && newRow == 0))
             piece.kingPiece = true
     }
 
-    private fun movePiece(piece: Piece, newPosition: Position) {
-        val oldPosition: Position = piece.position
-        grid[oldPosition.row][oldPosition.column] = Square.EMPTY
-        crownManIfApplicable(piece, newPosition)
-        grid[newPosition.row][newPosition.column] = piece.getPieceType()
-        piece.position = newPosition
+    private fun movePiece(piece: Piece, newRow: Int, newColumn: Int) {
+        setGridPiece(piece.row, piece.column, null)
+        crownManIfApplicable(piece, newRow)
+        setGridPiece(newRow, newColumn, piece)
+        piece.row = newRow
+        piece.column = newColumn
+    }
+
+    companion object {
+        fun applyDirectionRow(row: Int, steps: Int, direction: Direction): Int {
+            return if (direction == Direction.UP_LEFT || direction == Direction.UP_RIGHT) row - steps
+            else row + steps
+        }
+
+        fun applyDirectionColumn(column: Int, steps: Int, direction: Direction): Int {
+            return if (direction == Direction.UP_LEFT || direction == Direction.DOWN_LEFT) column - steps
+            else column + steps
+        }
+
     }
 
     fun applySimpleMove(simpleMove: PieceSimpleMove) {
-        movePiece(simpleMove.piece, simpleMove.newPosition)
+        val piece: Piece = simpleMove.piece
+        val direction: Direction = simpleMove.direction
+        val newRow: Int = applyDirectionRow(piece.row, 1, direction)
+        val newColumn: Int = applyDirectionColumn(piece.column, 1, direction)
+        movePiece(simpleMove.piece, newRow, newColumn)
+    }
+
+    fun applySingleJump(piece: Piece, direction: Direction) {
+        val jumpedRow: Int = applyDirectionRow(piece.row, 1, direction)
+        val jumpedColumn: Int = applyDirectionColumn(piece.column, 1, direction)
+        val jumpedPiece: Piece? = grid[jumpedRow][jumpedColumn]
+        if (jumpedPiece == null)
+            throw Exception("No piece to jump over")
+        removePiece(jumpedPiece)
+        val newRow: Int = applyDirectionRow(piece.row, 2, direction)
+        val newColumn: Int = applyDirectionColumn(piece.column, 2, direction)
+        movePiece(piece, newRow, newColumn)
     }
 
     fun applyJump(jump: PieceJump) {
-        val piece: Piece = jump.piece
-        val jumpedPieces: List<Piece> = jump.jumpedPieces
-        var pieceRow: Int = piece.position.row
-        var pieceColumn: Int = piece.position.column
-
-        jumpedPieces.forEach { jumpedPiece ->
-            removePiece(jumpedPiece)
-            pieceRow += 2 * (jumpedPiece.position.row - pieceRow)
-            pieceColumn += 2 * (jumpedPiece.position.column - pieceColumn)
-        }
-
-        movePiece(piece, Position(pieceRow, pieceColumn))
+        for (jumpDirection in jump.jumpDirections)
+            applySingleJump(jump.piece, jumpDirection)
     }
 
-    fun clone(): Board {
-        val newGrid: MutableList<MutableList<Square>> = mutableListOf<MutableList<Square>>()
-        grid.forEach { row ->
-            val newGridRow: MutableList<Square> = mutableListOf<Square>()
-            row.forEach { element ->
-                newGridRow.add(element)
+    fun clone(piece: Piece): BoardPiece {
+        val newGrid: MutableList<MutableList<Piece?>> = mutableListOf<MutableList<Piece?>>()
+        for (row in grid) {
+            val newGridRow: MutableList<Piece?> = mutableListOf<Piece?>()
+            for (piece in row) {
+                if (piece == null)
+                    newGridRow.add(null)
+                else
+                    newGridRow.add(piece.clone())
             }
             newGrid.add(newGridRow)
         }
         val newDarkPieces: MutableSet<Piece> = mutableSetOf<Piece>()
-        darkPieces.forEach { darkPiece -> newDarkPieces.add(darkPiece.clone()) }
+        var newPiece: Piece? = null
+        for (darkPiece in darkPieces) {
+            val newDarkPiece = darkPiece.clone()
+            if (darkPiece === piece)
+                newPiece = newDarkPiece
+            newDarkPieces.add(newDarkPiece)
+        }
         val newLightPieces: MutableSet<Piece> = mutableSetOf<Piece>()
-        lightPieces.forEach { lightPiece -> newLightPieces.add(lightPiece.clone()) }
-        return Board(newGrid, newDarkPieces, newLightPieces)
+        for (lightPiece in lightPieces) {
+            val newLightPiece = lightPiece.clone()
+            if (lightPiece === piece)
+                newPiece = newLightPiece
+            newLightPieces.add(newLightPiece)
+        }
+        val newBoard: Board = Board(newGrid, newDarkPieces, newLightPieces)
+        if (newPiece == null)
+            throw Exception("Piece not found")
+        return BoardPiece(newBoard, newPiece)
     }
 }
