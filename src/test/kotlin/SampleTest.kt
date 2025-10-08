@@ -1,0 +1,9 @@
+import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Test
+
+class SampleTest {
+    @Test
+    fun testTwoPlusTwoEqualsFour() {
+        assertEquals(4, 2 + 2);
+    }
+}
