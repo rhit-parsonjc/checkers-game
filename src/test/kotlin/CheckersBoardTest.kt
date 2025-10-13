@@ -344,4 +344,172 @@ class CheckersBoardTest {
 
         assertTrue(moves.isEmpty())
     }
+
+    @Test
+    fun moveLightManUpLeft() {
+        val pieceGrid: PieceGrid = PieceGrid()
+        pieceGrid.add(5, 2, PieceType.LIGHT_MAN)
+        val checkersBoard: CheckersBoard = CheckersBoard(pieceGrid)
+        val move: Move = Move(5, 2, Direction.UP_LEFT)
+        /*
+        --------
+        --------
+        --------
+        --------
+        -*------
+        --l-----
+        --------
+        --------
+        */
+
+        val success: Boolean = checkersBoard.applyMove(move).getSuccessful()
+
+        assertTrue(success)
+        assertNull(pieceGrid.get(5, 2))
+        assertEquals(PieceType.LIGHT_MAN, pieceGrid.get(4, 1))
+    }
+
+    @Test
+    fun moveLightKingDownRight() {
+        val pieceGrid: PieceGrid = PieceGrid()
+        pieceGrid.add(0, 5, PieceType.LIGHT_KING)
+        val checkersBoard: CheckersBoard = CheckersBoard(pieceGrid)
+        val move: Move = Move(0, 5, Direction.DOWN_RIGHT)
+        /*
+        -----L--
+        ------*-
+        --------
+        --------
+        --------
+        --------
+        --------
+        --------
+        */
+
+        val success: Boolean = checkersBoard.applyMove(move).getSuccessful()
+
+        assertTrue(success)
+        assertNull(pieceGrid.get(0, 5))
+        assertEquals(PieceType.LIGHT_KING, pieceGrid.get(1, 6))
+    }
+
+    @Test
+    fun moveDarkManDownLeft() {
+        val pieceGrid: PieceGrid = PieceGrid()
+        pieceGrid.add(1, 7, PieceType.DARK_MAN)
+        val checkersBoard: CheckersBoard = CheckersBoard(pieceGrid)
+        val move: Move = Move(1, 7, Direction.DOWN_LEFT)
+        /*
+        --------
+        -------d
+        ------*-
+        --------
+        --------
+        --------
+        --------
+        --------
+        */
+
+        val success: Boolean = checkersBoard.applyMove(move).getSuccessful()
+
+        assertTrue(success)
+        assertNull(pieceGrid.get(1, 7))
+        assertEquals(PieceType.DARK_MAN, pieceGrid.get(2, 6))
+    }
+
+    @Test
+    fun moveDarkKingUpRight() {
+        val pieceGrid: PieceGrid = PieceGrid()
+        pieceGrid.add(4, 5, PieceType.DARK_KING)
+        val checkersBoard: CheckersBoard = CheckersBoard(pieceGrid)
+        val move: Move = Move(4, 5, Direction.UP_RIGHT)
+        /*
+        --------
+        --------
+        --------
+        ------*-
+        -----D--
+        --------
+        --------
+        --------
+        */
+
+        val success: Boolean = checkersBoard.applyMove(move).getSuccessful()
+
+        assertTrue(success)
+        assertNull(pieceGrid.get(4, 5))
+        assertEquals(PieceType.DARK_KING, pieceGrid.get(3, 6))
+    }
+
+    @Test
+    fun crownLightManUpRight() {
+        val pieceGrid: PieceGrid = PieceGrid()
+        pieceGrid.add(1, 4, PieceType.LIGHT_MAN)
+        val checkersBoard: CheckersBoard = CheckersBoard(pieceGrid)
+        val move: Move = Move(1, 4, Direction.UP_RIGHT)
+        /*
+        -----*--
+        ----l---
+        --------
+        --------
+        --------
+        --------
+        --------
+        --------
+        */
+
+        val success: Boolean = checkersBoard.applyMove(move).getSuccessful()
+
+        assertTrue(success)
+        assertNull(pieceGrid.get(1, 4))
+        assertEquals(PieceType.LIGHT_KING, pieceGrid.get(0, 5))
+    }
+
+    @Test
+    fun crownDarkManDownLeft() {
+        val pieceGrid: PieceGrid = PieceGrid()
+        pieceGrid.add(6, 1, PieceType.DARK_MAN)
+        val checkersBoard: CheckersBoard = CheckersBoard(pieceGrid)
+        val move: Move = Move(6, 1, Direction.DOWN_LEFT)
+        /*
+        --------
+        --------
+        --------
+        --------
+        --------
+        --------
+        -d------
+        *-------
+        */
+
+        val success: Boolean = checkersBoard.applyMove(move).getSuccessful()
+
+        assertTrue(success)
+        assertNull(pieceGrid.get(6, 1))
+        assertEquals(PieceType.DARK_KING, pieceGrid.get(7, 0))
+    }
+
+    @Test
+    fun doNotPerformInvalidMove() {
+        val pieceGrid: PieceGrid = PieceGrid()
+        pieceGrid.add(7, 0, PieceType.DARK_MAN)
+        pieceGrid.add(6, 1, PieceType.DARK_MAN)
+        val checkersBoard: CheckersBoard = CheckersBoard(pieceGrid)
+        val move: Move = Move(7, 0, Direction.UP_RIGHT)
+        /*
+        --------
+        --------
+        --------
+        --------
+        --------
+        --------
+        -d------
+        d-------
+        */
+
+        val success: Boolean = checkersBoard.applyMove(move).getSuccessful()
+        assertFalse(success)
+        assertEquals(PieceType.DARK_MAN, pieceGrid.get(7, 0))
+        assertEquals(PieceType.DARK_MAN, pieceGrid.get(6, 1))
+    }
 }

@@ -74,8 +74,44 @@ class CheckersBoard {
         return listOf<Jump>()
     }
 
-    fun applyMove(move: Move) {
-
+    fun applyMove(move: Move): ErrorResult {
+        val row: Int = move.row
+        val column: Int = move.column
+        val direction: Direction = move.direction
+        val errorResult: ErrorResult = verifyMove(move)
+        if (errorResult.getSuccessful()) {
+            val pieceType: PieceType = pieceGrid.get(row, column)!!
+            pieceGrid.remove(row, column)
+            val newRow: Int
+            val newColumn: Int
+            when (direction) {
+                Direction.UP_LEFT -> {
+                    newRow = row - 1
+                    newColumn = column - 1
+                }
+                Direction.UP_RIGHT -> {
+                    newRow = row - 1
+                    newColumn = column + 1
+                }
+                Direction.DOWN_LEFT -> {
+                    newRow = row + 1
+                    newColumn = column - 1
+                }
+                Direction.DOWN_RIGHT -> {
+                    newRow = row + 1
+                    newColumn = column + 1
+                }
+            }
+            var newPieceType: PieceType = pieceType
+            if (newRow == 0 && pieceType == PieceType.LIGHT_MAN) {
+                newPieceType = PieceType.LIGHT_KING
+            }
+            if (newRow == pieceGrid.getGridSize() - 1 && pieceType == PieceType.DARK_MAN) {
+                newPieceType = PieceType.DARK_KING
+            }
+            pieceGrid.add(newRow, newColumn, newPieceType)
+        }
+        return errorResult
     }
 
     fun applyJump(jump: Jump) {
