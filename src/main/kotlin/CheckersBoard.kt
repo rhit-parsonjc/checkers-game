@@ -13,27 +13,59 @@ class CheckersBoard {
         return listOf<Jump>()
     }
 
-    fun getAllowedMoves(row: Int, column: Int): List<Move> {
+    private fun verifyMove(move: Move): ErrorResult {
+        val row: Int = move.row
+        val column: Int = move.column
+        val direction: Direction = move.direction
+        if (!pieceGrid.isValid(row, column))
+            return ErrorResult.errorBeginsOutOfBounds()
         val pieceType: PieceType? = pieceGrid.get(row, column)
+        if (pieceType == null)
+            return ErrorResult.errorPieceNotFound()
+        val newRow: Int
+        val newColumn: Int
+        when (direction) {
+            Direction.UP_LEFT -> {
+                newRow = row - 1
+                newColumn = column - 1
+            }
+            Direction.UP_RIGHT -> {
+                newRow = row - 1
+                newColumn = column + 1
+            }
+            Direction.DOWN_LEFT -> {
+                newRow = row + 1
+                newColumn = column - 1
+            }
+            Direction.DOWN_RIGHT -> {
+                newRow = row + 1
+                newColumn = column + 1
+            }
+        }
+        if (!pieceGrid.isValid(newRow, newColumn))
+            return ErrorResult.errorMovesOutOfBounds()
+        if (pieceGrid.get(newRow, newColumn) != null)
+            return ErrorResult.errorMoveOntoOccupiedSpace()
+        if (pieceType == PieceType.DARK_MAN && newRow < row)
+            return ErrorResult.errorMoveDarkManUp()
+        if (pieceType == PieceType.LIGHT_MAN && newRow > row)
+            return ErrorResult.errorMoveLightManDown()
+        return ErrorResult.success()
+    }
+
+    fun getAllowedMoves(row: Int, column: Int): List<Move> {
+        val directions: List<Direction> = listOf<Direction>(
+            Direction.UP_LEFT,
+            Direction.UP_RIGHT,
+            Direction.DOWN_LEFT,
+            Direction.DOWN_RIGHT)
         val moves: MutableList<Move> = mutableListOf<Move>()
-        if (pieceType == null) {
-            return moves
-        }
-        if (pieceType != PieceType.DARK_MAN) {
-            if (pieceGrid.isValid(row - 1, column - 1) &&
-                pieceGrid.get(row - 1, column - 1) == null)
-                moves.add(Move(row, column, Direction.UP_LEFT))
-            if (pieceGrid.isValid(row - 1, column + 1) &&
-                pieceGrid.get(row - 1, column + 1) == null)
-                moves.add(Move(row, column, Direction.UP_RIGHT))
-        }
-        if (pieceType != PieceType.LIGHT_MAN) {
-            if (pieceGrid.isValid(row + 1, column - 1) &&
-                pieceGrid.get(row + 1, column - 1) == null)
-                moves.add(Move(row, column, Direction.DOWN_LEFT))
-            if (pieceGrid.isValid(row + 1, column + 1) &&
-                pieceGrid.get(row + 1, column + 1) == null)
-                moves.add(Move(row, column, Direction.DOWN_RIGHT))
+        for (direction in directions) {
+            val move: Move = Move(row, column, direction)
+            val errorResult: ErrorResult = verifyMove(move)
+            if (errorResult.getSuccessful()) {
+                moves.add(move)
+            }
         }
         return moves
     }

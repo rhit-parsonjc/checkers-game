@@ -1,1 +1,0 @@
-data class Result(val successful: Boolean, val errorMessage: String)

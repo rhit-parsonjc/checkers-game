@@ -334,4 +334,14 @@ class CheckersBoardTest {
 
         assertTrue(moves.isEmpty())
     }
+
+    @Test
+    fun noMovesForInvalidBeginningCoordinates() {
+        val pieceGrid: PieceGrid = PieceGrid()
+        val checkersBoard: CheckersBoard = CheckersBoard(pieceGrid)
+
+        val moves: List<Move> = checkersBoard.getAllowedMoves(-5, 3)
+
+        assertTrue(moves.isEmpty())
+    }
 }
