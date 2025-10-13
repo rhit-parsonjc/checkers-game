@@ -5,6 +5,16 @@ class PieceGridTest {
     @Test
     fun constructsGridWithDefaultSize() {
         val pieceGrid: PieceGrid = PieceGrid()
+        /*
+        --------
+        --------
+        --------
+        --------
+        --------
+        --------
+        --------
+        --------
+        */
 
         assertEquals(8, pieceGrid.getGridSize())
     }
@@ -12,6 +22,13 @@ class PieceGridTest {
     @Test
     fun constructsGridWithCustomSize() {
         val pieceGrid: PieceGrid = PieceGrid(5)
+        /*
+        -----
+        -----
+        -----
+        -----
+        -----
+        */
 
         assertEquals(5, pieceGrid.getGridSize())
     }
@@ -19,6 +36,16 @@ class PieceGridTest {
     @Test
     fun squareOnGridIsValid() {
         val pieceGrid: PieceGrid = PieceGrid()
+        /*
+        --------
+        --------
+        -----X--
+        --------
+        --------
+        --------
+        --------
+        --------
+        */
 
         assertTrue(pieceGrid.isValid(2, 5))
     }
@@ -26,6 +53,16 @@ class PieceGridTest {
     @Test
     fun zeroRowIsValid() {
         val pieceGrid: PieceGrid = PieceGrid()
+        /*
+        ---X----
+        --------
+        --------
+        --------
+        --------
+        --------
+        --------
+        --------
+        */
 
         assertTrue(pieceGrid.isValid(0, 3))
     }
@@ -33,6 +70,16 @@ class PieceGridTest {
     @Test
     fun zeroColumnIsValid() {
         val pieceGrid: PieceGrid = PieceGrid()
+        /*
+        --------
+        --------
+        --------
+        --------
+        --------
+        --------
+        X-------
+        --------
+        */
 
         assertTrue(pieceGrid.isValid(6, 0))
     }
@@ -40,6 +87,17 @@ class PieceGridTest {
     @Test
     fun negativeRowIsInvalid() {
         val pieceGrid: PieceGrid = PieceGrid()
+        /*
+               X
+        --------
+        --------
+        --------
+        --------
+        --------
+        --------
+        --------
+        --------
+        */
 
         assertFalse(pieceGrid.isValid(-1, 7))
     }
@@ -47,6 +105,16 @@ class PieceGridTest {
     @Test
     fun negativeColumnIsInvalid() {
         val pieceGrid: PieceGrid = PieceGrid()
+        /*
+         --------
+         --------
+         --------
+         --------
+        X--------
+         --------
+         --------
+         --------
+        */
 
         assertFalse(pieceGrid.isValid(4, -1))
     }
@@ -54,6 +122,16 @@ class PieceGridTest {
     @Test
     fun lastRowIsValid() {
         val pieceGrid: PieceGrid = PieceGrid()
+        /*
+        --------
+        --------
+        --------
+        --------
+        --------
+        --------
+        --------
+        --X-----
+        */
 
         assertTrue(pieceGrid.isValid(7, 2))
     }
@@ -61,6 +139,16 @@ class PieceGridTest {
     @Test
     fun lastColumnIsValid() {
         val pieceGrid: PieceGrid = PieceGrid()
+        /*
+        --------
+        -------X
+        --------
+        --------
+        --------
+        --------
+        --------
+        --------
+        */
 
         assertTrue(pieceGrid.isValid(1, 7))
     }
@@ -68,6 +156,17 @@ class PieceGridTest {
     @Test
     fun gridSizeRowIsInvalid() {
         val pieceGrid: PieceGrid = PieceGrid()
+        /*
+        --------
+        --------
+        --------
+        --------
+        --------
+        --------
+        --------
+        --------
+             X
+        */
 
         assertFalse(pieceGrid.isValid(8, 5))
     }
@@ -75,6 +174,16 @@ class PieceGridTest {
     @Test
     fun gridSizeColumnIsInvalid() {
         val pieceGrid: PieceGrid = PieceGrid()
+        /*
+        --------
+        --------
+        --------
+        --------
+        --------
+        --------X
+        --------
+        --------
+        */
 
         assertFalse(pieceGrid.isValid(5, 8))
     }
@@ -82,6 +191,11 @@ class PieceGridTest {
     @Test
     fun constructsEmptyGrid() {
         val pieceGrid: PieceGrid = PieceGrid(3)
+        /*
+        ---
+        ---
+        ---
+        */
 
         for (r in 0..2) {
             for (c in 0..2) {
@@ -99,6 +213,16 @@ class PieceGridTest {
         val pieceGrid: PieceGrid = PieceGrid()
 
         val success: Boolean = pieceGrid.add(1, 4, PieceType.LIGHT_MAN)
+        /*
+        --------
+        ----l---
+        --------
+        --------
+        --------
+        --------
+        --------
+        --------
+        */
 
         assertTrue(success)
         assertEquals(PieceType.LIGHT_MAN, pieceGrid.get(1, 4))
@@ -113,6 +237,16 @@ class PieceGridTest {
         val pieceGrid: PieceGrid = PieceGrid()
 
         val success: Boolean = pieceGrid.add(5, 5, PieceType.LIGHT_KING)
+        /*
+        --------
+        --------
+        --------
+        --------
+        --------
+        -----L--
+        --------
+        --------
+        */
 
         assertTrue(success)
         assertEquals(PieceType.LIGHT_KING, pieceGrid.get(5, 5))
@@ -127,6 +261,16 @@ class PieceGridTest {
         val pieceGrid: PieceGrid = PieceGrid()
 
         val success: Boolean = pieceGrid.add(7, 3, PieceType.DARK_MAN)
+        /*
+        --------
+        --------
+        --------
+        --------
+        --------
+        --------
+        --------
+        ---d----
+        */
 
         assertTrue(success)
         assertEquals(PieceType.DARK_MAN, pieceGrid.get(7, 3))
@@ -141,6 +285,16 @@ class PieceGridTest {
         val pieceGrid: PieceGrid = PieceGrid()
 
         val success: Boolean = pieceGrid.add(2, 6, PieceType.DARK_KING)
+        /*
+        --------
+        --------
+        ------D-
+        --------
+        --------
+        --------
+        --------
+        --------
+        */
 
         assertTrue(success)
         assertEquals(PieceType.DARK_KING, pieceGrid.get(2, 6))
@@ -153,6 +307,21 @@ class PieceGridTest {
     @Test
     fun cannotAddPieceToInvalidSquare() {
         val pieceGrid: PieceGrid = PieceGrid()
+        /*
+           X
+
+
+
+
+        --------
+        --------
+        --------
+        --------
+        --------
+        --------
+        --------
+        --------
+        */
 
         val success: Boolean = pieceGrid.add(-5, 3, PieceType.DARK_MAN)
 
@@ -163,6 +332,16 @@ class PieceGridTest {
     fun cannotAddPieceToNonemptySquare() {
         val pieceGrid: PieceGrid = PieceGrid()
         pieceGrid.add(7, 5, PieceType.DARK_KING)
+        /*
+        --------
+        --------
+        --------
+        --------
+        --------
+        --------
+        --------
+        -----D--
+        */
 
         val success: Boolean = pieceGrid.add(7, 5, PieceType.LIGHT_MAN)
 
@@ -172,6 +351,16 @@ class PieceGridTest {
     @Test
     fun cannotGetPieceAtInvalidSquare() {
         val pieceGrid: PieceGrid = PieceGrid()
+        /*
+        --------
+        --------
+        --------X
+        --------
+        --------
+        --------
+        --------
+        --------
+        */
 
         val piece: PieceType? = pieceGrid.get(2, 8)
 
@@ -186,6 +375,16 @@ class PieceGridTest {
         pieceGrid.add(3, 2, PieceType.LIGHT_MAN)
 
         val success: Boolean = pieceGrid.remove(4, 6)
+        /*
+        --------
+        --------
+        -------l
+        --l-----
+        ------x-
+        --------
+        --------
+        --------
+        */
 
         assertTrue(success)
         assertNull(pieceGrid.get(4, 6))
@@ -199,6 +398,16 @@ class PieceGridTest {
         pieceGrid.add(7, 3, PieceType.LIGHT_KING)
 
         val success: Boolean = pieceGrid.remove(7, 3)
+        /*
+        --------
+        --------
+        --------
+        --------
+        --------
+        --------
+        --------
+        ---x----
+        */
 
         assertTrue(success)
         assertNull(pieceGrid.get(7, 3))
@@ -213,6 +422,16 @@ class PieceGridTest {
         pieceGrid.add(7, 7, PieceType.DARK_MAN)
 
         val success: Boolean = pieceGrid.remove(0, 0)
+        /*
+        x-------
+        --------
+        --------
+        --------
+        --------
+        --------
+        --------
+        -------d
+        */
 
         assertTrue(success)
         assertNull(pieceGrid.get(0, 0))
@@ -230,6 +449,16 @@ class PieceGridTest {
         pieceGrid.add(4, 4, PieceType.DARK_KING)
 
         val success: Boolean = pieceGrid.remove(4, 3)
+        /*
+        --------
+        --------
+        --------
+        ---DD---
+        ---xD---
+        --------
+        --------
+        --------
+        */
 
         assertTrue(success)
         assertNull(pieceGrid.get(4, 3))
@@ -242,6 +471,16 @@ class PieceGridTest {
         val pieceGrid: PieceGrid = PieceGrid()
 
         val success: Boolean = pieceGrid.remove(0, 8)
+        /*
+        --------x
+        --------
+        --------
+        --------
+        --------
+        --------
+        --------
+        --------
+        */
 
         assertFalse(success)
     }
@@ -251,6 +490,16 @@ class PieceGridTest {
         val pieceGrid: PieceGrid = PieceGrid()
 
         val success: Boolean = pieceGrid.remove(5, 7)
+        /*
+        --------
+        --------
+        --------
+        --------
+        --------
+        -------x
+        --------
+        --------
+        */
 
         assertFalse(success)
     }
@@ -259,6 +508,16 @@ class PieceGridTest {
     fun replacePiece() {
         val pieceGrid: PieceGrid = PieceGrid()
         pieceGrid.add(6, 0, PieceType.LIGHT_KING)
+        /*
+        --------
+        --------
+        --------
+        --------
+        --------
+        --------
+        l-------
+        --------
+        */
 
         val success: Boolean = pieceGrid.replace(6, 0, PieceType.LIGHT_MAN)
 
@@ -270,6 +529,17 @@ class PieceGridTest {
         val pieceGrid: PieceGrid = PieceGrid()
 
         val success: Boolean = pieceGrid.replace(-1, -1, PieceType.DARK_KING)
+        /*
+        o
+         --------
+         --------
+         --------
+         --------
+         --------
+         --------
+         --------
+         --------
+        */
 
         assertFalse(success)
     }
@@ -279,6 +549,16 @@ class PieceGridTest {
         val pieceGrid: PieceGrid = PieceGrid()
 
         val success: Boolean = pieceGrid.replace(7, 3, PieceType.DARK_MAN)
+        /*
+        --------
+        --------
+        --------
+        --------
+        --------
+        --------
+        --------
+        ---o----
+        */
 
         assertFalse(success)
     }
@@ -294,6 +574,16 @@ class PieceGridTest {
         pieceGrid.add(3, 3, PieceType.DARK_MAN)
         pieceGrid.add(7, 0, PieceType.DARK_MAN)
         pieceGrid.add(7, 7, PieceType.DARK_KING)
+        /*
+        ---l----
+        -L------
+        -----d--
+        ---d----
+        --L-----
+        --------
+        --------
+        d------D
+        */
 
         val pieceGridClone: PieceGrid = pieceGrid.clone()
         assertNotEquals(pieceGrid, pieceGridClone)

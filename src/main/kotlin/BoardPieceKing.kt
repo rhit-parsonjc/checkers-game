@@ -1,1 +1,0 @@
-data class BoardPieceKing(val board: Board, val piece: Piece, val madeKing: Boolean)

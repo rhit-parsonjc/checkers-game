@@ -9,9 +9,9 @@ class PieceGrid {
     // Initialize an empty square grid with gridSize rows and gridSize columns
     constructor(gridSize: Int = 8) {
         this.gridSize = gridSize
-        for (r in 0..gridSize) {
+        for (r in 0..gridSize - 1) {
             val gridRow: MutableList<PieceType?> = mutableListOf<PieceType?>()
-            for (c in 0..gridSize)
+            for (c in 0..gridSize - 1)
                 gridRow.add(null)
             grid.add(gridRow)
         }

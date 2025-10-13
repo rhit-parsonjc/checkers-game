@@ -1,1 +1,0 @@
-data class BoardPieceJumps(val board: Board, val piece: Piece, val jumps: List<Direction>)
